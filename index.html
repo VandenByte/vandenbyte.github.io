@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emiliano Van den Heuvel | Datos, BI y automatización</title>
+<meta name="description" content="Portfolio de Emiliano Van den Heuvel: análisis de datos, BI y automatización, con más de 14 años de experiencia en IT. Ushuaia, Argentina.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script>
+/* ============================================================
+   1) TUS DATOS: completá esto antes de publicar.
+   Lo que quede vacío ("") no se muestra en la página.
+   ============================================================ */
+const CONFIG = {
+  email:    "vdh.emiliano@gmail.com",   // "tu@correo.com"
+  linkedin: "https://www.linkedin.com/in/emiliano-van-den-heuvel/",   // "https://www.linkedin.com/in/..."
+  github:   "https://github.com/VandenByte",   // "https://github.com/tu-usuario"
+  cv:       "CV.pdf",   // "cv.pdf" (subí el PDF al mismo repositorio)
+  foto:     "Foto.jpg"    // "foto.jpg" (cuadrada; si está vacío se ven tus iniciales)
+};
+
+/* ============================================================
+   2) PROYECTOS: para agregar uno, copiá un bloque { ... },
+   repo:   enlace al repositorio (vacío = sin botón)
+   imagen: captura del proyecto (vacío = portada con ícono)
+   ============================================================ */
+const PROYECTOS = [
+  { icono:"db", repo:"", imagen:"",
+    titulo:{es:"Migración de reportes de Excel a Qlik y SQL", en:"Report migration from Excel to Qlik and SQL"},
+    texto:{es:"Migré procesos mensuales de carga y generación de informes, con limpieza y transformación de los datos antes del reporte final.",
+           en:"Migrated monthly data loading and reporting processes, cleaning and transforming the data before the final report."},
+    tags:["Qlik","SQL","Excel","ETL"] },
+  { icono:"leaf", repo:"", imagen:"",
+    titulo:{es:"Caracterización de residuos en áreas verdes de Ushuaia", en:"Waste characterization in Ushuaia's green areas"},
+    texto:{es:"Proyecto académico en la UNTDF: 11 barrios y 20 espacios verdes, con muestras de residuos y suelo analizadas estadísticamente.",
+           en:"Academic project at UNTDF: 11 neighborhoods and 20 green spaces, with statistical analysis of waste and soil samples."},
+    tags:["R","PCA","Kruskal-Wallis"] },
+  { icono:"wrench", repo:"", imagen:"",
+    titulo:{es:"Análisis de fallas en cajeros automáticos", en:"ATM failure analysis"},
+    texto:{es:"Seguí las fallas recurrentes y enfoqué el mantenimiento en sus causas. Los tickets correctivos bajaron de 4 o 5 por semana a 1 o menos.",
+           en:"Tracked recurring failures and focused maintenance on their causes. Corrective tickets fell from 4 or 5 per week to 1 or fewer."},
+    tags:{es:["Análisis de causas","Mantenimiento preventivo"], en:["Root cause analysis","Preventive maintenance"]} },
+  { icono:"chart", repo:"", imagen:"",
+    titulo:{es:"Seguimiento de ausentismo", en:"Absenteeism tracking"},
+    texto:{es:"Sistema para registrar ausencias en sucursales externas y detectar patrones útiles para Recursos Humanos.",
+           en:"A system to record absences at external branches and spot patterns useful to Human Resources."},
+    tags:{es:["Google Sheets","Reportes","RR. HH."], en:["Google Sheets","Reporting","HR"]} },
+  { icono:"code", repo:"", imagen:"",
+    titulo:{es:"Archivos bancarios para pago de haberes", en:"Bank files for payroll"},
+    texto:{es:"Macro que genera automáticamente los archivos de liquidación para pagar salarios a través de los bancos.",
+           en:"A macro that automatically generates the payroll files used to pay salaries through banks."},
+    tags:["Excel","VBA"] },
+  { icono:"ship", repo:"", imagen:"", enCurso:true,
+    titulo:{es:"Embarcaciones de turismo antártico", en:"Antarctic tourism vessels"},
+    texto:{es:"Proyecto personal para obtener, procesar y analizar información publicada por IAATO sobre los barcos que viajan a la Antártida.",
+           en:"Personal project to collect, process and analyze information published by IAATO on vessels traveling to Antarctica."},
+    tags:["Python","API"] }
+];
+
+/* ============================================================
+   3) SERVICIOS, HABILIDADES, EXPERIENCIA Y FORMACIÓN
+   ============================================================ */
+const SERVICIOS = [
+  { icono:"chart", titulo:{es:"Reportes e indicadores",en:"Reports and metrics"}, texto:{es:"Informes claros en Qlik, SQL y Excel para decidir con datos.",en:"Clear reports in Qlik, SQL and Excel to support decisions."} },
+  { icono:"bolt", titulo:{es:"Automatización",en:"Automation"}, texto:{es:"Macros y planillas que reemplazan tareas administrativas repetitivas.",en:"Macros and spreadsheets that replace repetitive admin tasks."} },
+  { icono:"filter", titulo:{es:"Limpieza y conciliación",en:"Cleaning and reconciliation"}, texto:{es:"Comparo registros entre sistemas para encontrar faltantes y errores de carga.",en:"I compare records across systems to find gaps and entry errors."} },
+  { icono:"wrench", titulo:{es:"Soporte IT",en:"IT support"}, texto:{es:"Diagnóstico, redes, equipos y asistencia presencial o remota.",en:"Diagnostics, networks, hardware, and on-site or remote support."} }
+];
+const HABILIDADES = [
+  { icono:"sheet", titulo:"Excel / VBA", texto:{es:"Funciones avanzadas y macros",en:"Advanced functions and macros"} },
+  { icono:"db", titulo:"SQL", texto:{es:"Consultas y transformación de datos",en:"Queries and data transformation"} },
+  { icono:"chart", titulo:"Qlik", texto:{es:"Reportes e indicadores",en:"Reports and metrics"} },
+  { icono:"sigma", titulo:"R", texto:{es:"Análisis exploratorio, pruebas estadísticas y PCA",en:"Exploratory analysis, statistical tests and PCA"} },
+  { icono:"code", titulo:"Python", texto:{es:"pandas, matplotlib y Jupyter, en formación continua",en:"pandas, matplotlib and Jupyter, still learning"} },
+  { icono:"pie", titulo:"Power BI", texto:{es:"En formación",en:"Currently learning"} },
+  { icono:"gear", titulo:"ERP", texto:{es:"Implementación, compras, inventario y haberes",en:"Implementation, purchasing, inventory and payroll"} },
+  { icono:"wrench", titulo:{es:"Infraestructura IT",en:"IT infrastructure"}, texto:{es:"Hardware, redes y soporte a usuarios",en:"Hardware, networks and user support"} }
+];
+const EXPERIENCIA = [
+  { fecha:{es:"Dic 2026 – actualidad",en:"Dec 2026 – present"}, titulo:{es:"Especialista en gestión de proyectos",en:"Project Management Specialist"}, lugar:"Digital Pathology Lab",
+    puntos:{es:["Coordino equipos, prioridades y tiempos de las tareas.","Reporto el avance a la dirección."],en:["Coordinate teams, priorities and task timelines.","Report progress to the owner."]} },
+  { fecha:{es:"Oct 2025 – actualidad",en:"Oct 2025 – present"}, titulo:{es:"Referente informático escolar",en:"School IT Lead"}, lugar:"Colegio del Sur",
+    puntos:{es:["Administro Google Workspace y Classroom.","Desarrollo propuestas de programación, diseño y tecnología."],en:["Manage Google Workspace and Classroom.","Develop programming, design and technology activities."]} },
+  { fecha:{es:"Ene 2023 – actualidad",en:"Jan 2023 – present"}, titulo:{es:"Técnico ATM, nodo Ushuaia",en:"ATM Technician, Ushuaia"}, lugar:"Diebold Nixdorf",
+    puntos:{es:["Único técnico de la empresa en la isla.","Gestiono mantenimiento, repuestos, stock y logística."],en:["The company's only technician on the island.","Handle maintenance, spare parts, stock and logistics."]} },
+  { fecha:{es:"Feb 2024 – may 2026",en:"Feb 2024 – May 2026"}, titulo:{es:"Técnico informático e instalador",en:"IT Technician and Installer"}, lugar:"EZSupport",
+    puntos:{es:["Soporte presencial y remoto a empresas, hoteles y particulares.","Instalación de redes, cámaras y alarmas."],en:["On-site and remote support for companies, hotels and individuals.","Installed networks, cameras and alarms."]} },
+  { fecha:"2018 – 2025", titulo:{es:"Soporte y procesamiento de información",en:"User Support and Data Processing"}, lugar:{es:"Secretaría de Gestión de Recursos Humanos",en:"Human Resources Management Secretariat"},
+    puntos:{es:["Reportes con Qlik y Excel avanzado.","Conciliación de datos entre sistemas sin integración."],en:["Reporting with Qlik and advanced Excel.","Reconciled data between systems with no integration."]} }
+];
+const FORMACION = [
+  { fecha:{es:"2024 – actualidad",en:"2024 – present"}, titulo:{es:"Ciencia de Datos",en:"Data Science"}, lugar:"Platzi" },
+  { fecha:"2017 – 2024", titulo:{es:"Ingeniería Industrial (estudios parciales)",en:"Industrial Engineering (partial studies)"}, lugar:"Universidad Nacional de Tierra del Fuego" },
+  { fecha:"2006 – 2009", titulo:{es:"Técnico en Informática",en:"IT Technician diploma"}, lugar:"Colegio Técnico Provincial Olga B. de Arko" }
+];
+const TEXTOS = {
+  es:{ inicio:"Inicio",sobre:"Sobre mí",servicios:"Servicios",habilidades:"Habilidades",proyectos:"Proyectos",experiencia:"Experiencia",contacto:"Contacto",
+    hola:"Hola, soy", roles:["Análisis de datos","Automatización de reportes","Business Intelligence","Soporte IT"],
+    intro:"Convierto registros dispersos en reportes claros y procesos que ahorran trabajo.",
+    ver:"Ver proyectos", cv:"Descargar CV",
+    tSobre:["Sobre","mí"], tServ:["Qué","hago"], tHab:["Mis","habilidades"], tProy:["Mis","proyectos"], tExp:["Mi","experiencia"], tForm:["Mi","formación"], tCont:["Hablemos",""],
+    p1:"Llevo más de 14 años en IT, entre soporte técnico, operaciones y procesamiento de información. Hoy llevo esa experiencia al análisis de datos.",
+    p2:"Conozco los datos desde el lado de quien los carga, los corrige y depende de ellos. Por eso busco las causas de un problema antes de armar el reporte.",
+    m1:"años de experiencia en IT", m2:"tickets correctivos por semana, antes y después", m3:"espacios verdes relevados en Ushuaia",
+    curso:"En desarrollo", repo:"Ver código", ubic:"Ushuaia, Tierra del Fuego, Argentina",
+    cTexto:"Estoy abierto a proyectos de datos, puestos remotos y equipos internacionales.", falta:"Completá tus datos de contacto en CONFIG, al principio del archivo.",
+    tema:"Cambiar tema", menu:"Abrir menú", arriba:"Volver arriba", idioma:"Switch to English" },
+  en:{ inicio:"Home",sobre:"About",servicios:"Services",habilidades:"Skills",proyectos:"Projects",experiencia:"Experience",contacto:"Contact",
+    hola:"Hi, I'm", roles:["Data analysis","Report automation","Business Intelligence","IT support"],
+    intro:"I turn scattered records into clear reports and processes that save work.",
+    ver:"View projects", cv:"Download CV",
+    tSobre:["About","me"], tServ:["What","I do"], tHab:["My","skills"], tProy:["My","projects"], tExp:["My","experience"], tForm:["My","education"], tCont:["Let's","talk"],
+    p1:"I have spent more than 14 years in IT, across technical support, operations and data processing. I now bring that experience to data analysis.",
+    p2:"I know data from the side of the people who enter it, fix it and depend on it. That is why I look for the cause of a problem before building the report.",
+    m1:"years of experience in IT", m2:"corrective tickets per week, before and after", m3:"green spaces surveyed in Ushuaia",
+    curso:"In progress", repo:"View code", ubic:"Ushuaia, Tierra del Fuego, Argentina",
+    cTexto:"I am open to data projects, remote roles and international teams.", falta:"Fill in your contact details in CONFIG, at the top of the file.",
+    tema:"Switch theme", menu:"Open menu", arriba:"Back to top", idioma:"Cambiar a español" }
+};
+</script>
+
+<style>
+:root{--bg:#07040f;--bg2:#120b1f;--text:#e2e8f0;--strong:#fff;--muted:#a3a9bd;--accent:#b06cf8;--g1:#a855f7;--g2:#6366f1;--line:rgba(168,85,247,.2);--soft:rgba(168,85,247,.12);--nav:rgba(7,4,15,.8);--dot:168,85,247}
+[data-theme=light]{--bg:#f7f5fc;--bg2:#fff;--text:#3b3650;--strong:#1a1230;--muted:#625c78;--accent:#7c3aed;--line:rgba(124,58,237,.2);--soft:rgba(124,58,237,.09);--nav:rgba(247,245,252,.86);--dot:124,58,237}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:84px}
+body{font:400 16px/1.65 Poppins,system-ui,sans-serif;color:var(--text);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 0 0,var(--bg2),var(--bg))}
+a{color:inherit;text-decoration:none}
+ul{list-style:none;padding:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#red{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#barra{position:fixed;top:0;left:0;height:4px;width:100%;transform:scaleX(0);transform-origin:0 0;background:linear-gradient(90deg,var(--g1),var(--g2));z-index:30}
+.wrap{width:min(1120px,100% - 48px);margin-inline:auto}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--nav);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:70px}
+.logo{font-weight:700;font-size:21px;color:var(--strong);margin-right:auto;white-space:nowrap}
+.grad{background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+#menu{display:flex;gap:20px;font-weight:500;font-size:15px}
+#menu a:hover,#menu a.on{color:var(--accent)}
+.ctl{display:flex;gap:8px}
+.ctl button{height:40px;min-width:40px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:none;color:var(--text);font:600 14px Poppins,sans-serif;cursor:pointer;display:grid;place-items:center}
+.ctl button:hover{background:var(--soft)}
+.ctl svg{font-size:18px}
+#abrir{display:none}
+section{padding:80px 0}
+h1{font-size:clamp(38px,6vw,60px);line-height:1.12;color:var(--strong);font-weight:700}
+h2{font-size:clamp(30px,4.5vw,44px);line-height:1.2;color:var(--strong);text-align:center;margin-bottom:48px}
+h3{font-size:20px;line-height:1.35;color:var(--strong);font-weight:600}
+#inicio{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-top:110px}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center}
+.hola{font-size:24px;font-weight:600;color:var(--strong)}
+.rol{font-size:clamp(20px,3vw,27px);font-weight:600;color:var(--accent);min-height:1.7em;margin-top:10px}
+.rol::after{content:"";display:inline-block;width:2px;height:1em;background:currentColor;margin-left:4px;vertical-align:-.12em;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+.intro{font-size:18px;color:var(--muted);max-width:30em;margin:6px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 26px;border-radius:99px;font-weight:600;color:#fff;background:linear-gradient(90deg,#9333ea,#4f46e5);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(139,70,240,.35)}
+.btn.sec{background:none;color:var(--text);border:1px solid var(--line)}
+.foto{width:min(340px,76vw);aspect-ratio:1;border-radius:50%;justify-self:center;border:6px solid var(--bg2);box-shadow:0 0 0 2px var(--g1),0 0 60px rgba(139,70,240,.35);display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 30% 20%,var(--soft),var(--bg2));font-size:104px;font-weight:700}
+.foto img{width:100%;height:100%;object-fit:cover}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:26px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--g1)}
+.sobre{max-width:760px;margin:0 auto 44px;text-align:center;font-size:18px;display:grid;gap:16px}
+.g3,.g4,.g2{display:grid;gap:24px}
+.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.met{text-align:center}.met b{display:block;font-size:40px;line-height:1.3;font-weight:700}
+.met span,.card p{color:var(--muted);font-size:15px}
+.ico{width:60px;height:60px;border-radius:14px;background:var(--soft);border:1px solid var(--line);color:var(--accent);display:grid;place-items:center;font-size:27px;flex:none}
+.serv .ico{margin-bottom:18px}.serv p{margin-top:8px}
+.hab{display:flex;gap:20px;align-items:center}
+.proy{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.tapa{height:170px;display:grid;place-items:center;position:relative;color:var(--accent);font-size:62px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,var(--soft),transparent 70%),repeating-linear-gradient(0deg,var(--soft) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,var(--soft) 0 1px,transparent 1px 28px)}
+.tapa svg{stroke-width:1.4}
+.tapa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.estado{position:absolute;top:14px;right:14px;font-size:13px;font-weight:600;line-height:1;padding:8px 13px;border-radius:99px;color:#fff;background:#6d28d9}
+.cuerpo{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.tags li{font-size:13px;font-weight:500;color:var(--accent);background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:4px 13px}
+.repo{display:inline-flex;gap:8px;align-items:center;font-weight:600;color:var(--accent)}
+.linea{position:relative;display:grid;gap:28px}
+.linea::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;border-radius:3px;background:linear-gradient(var(--g1),var(--g2))}
+.hito{position:relative;width:calc(50% - 42px)}
+.hito:nth-child(even){margin-left:auto}
+.hito::before{content:"";position:absolute;top:30px;right:-49px;width:14px;height:14px;border-radius:50%;background:var(--g1);box-shadow:0 0 0 8px var(--soft)}
+.hito:nth-child(even)::before{right:auto;left:-49px}
+.fecha{color:var(--accent);font-weight:600;font-size:14px}
+.lugar{font-weight:500;font-size:15px}
+.hito ul{margin-top:10px;display:grid;gap:6px;color:var(--muted);font-size:15px}
+.hito li{padding-left:18px;position:relative}
+.hito li::before{content:"";position:absolute;left:2px;top:.55em;border:4px solid transparent;border-left:6px solid var(--accent)}
+.cont{max-width:680px;margin:auto;text-align:center;padding:40px 28px}
+.cont .btns{justify-content:center;margin-top:24px}
+.cont>p{font-size:17px}
+.aviso{border:1px dashed var(--accent);border-radius:12px;padding:12px 16px;margin-top:22px}
+footer{border-top:1px solid var(--line);background:var(--bg2);padding:24px;text-align:center;font-size:14px;color:var(--muted)}
+#arriba{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:20px;color:#fff;background:linear-gradient(135deg,#9333ea,#4f46e5);opacity:0;visibility:hidden;transition:.25s;z-index:15}
+#arriba.on{opacity:1;visibility:visible}
+.rv{opacity:0;translate:0 26px;transition:opacity .6s,translate .6s,transform .25s,border-color .25s}
+.rv.ya{opacity:1;translate:0 0}
+@media(max-width:960px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  #abrir{display:grid}
+  #menu{position:absolute;top:70px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg2);border-bottom:1px solid var(--line);padding:8px 24px 16px;display:none}
+  #menu.on{display:flex}#menu a{padding:11px 0}
+}
+@media(max-width:760px){
+  section{padding:60px 0}h2{margin-bottom:34px}
+  .hero{grid-template-columns:1fr;gap:40px}.foto{order:-1;width:210px;font-size:66px}
+  .g2,.g3{grid-template-columns:1fr}
+  .linea::before{left:8px}
+  .hito,.hito:nth-child(even){width:auto;margin-left:36px}
+  .hito::before,.hito:nth-child(even)::before{left:-35px;right:auto}
+}
+@media(max-width:560px){.g4{grid-template-columns:1fr}.logo{font-size:18px}.wrap{width:calc(100% - 36px)}nav .wrap{gap:10px}}
+@media(prefers-reduced-motion:reduce){html{background:var(--bg);scroll-behavior:auto}*{animation:none!important;transition:none!important}.rv{opacity:1;translate:none}}
+@media print{.rv{opacity:1;translate:none}nav,#arriba,#red,#barra{display:none}}
+</style>
+</head>
+<body>
+<canvas id="red" aria-hidden="true"></canvas>
+<div id="barra" aria-hidden="true"></div>
+<nav><div class="wrap">
+  <a class="logo" href="#inicio">Emiliano <span class="grad">VdH</span></a>
+  <div id="menu"></div>
+  <div class="ctl">
+    <button id="tema" type="button"></button>
+    <button id="idioma" type="button"></button>
+    <button id="abrir" type="button" aria-expanded="false" aria-controls="menu"></button>
+  </div>
+</div></nav>
+<main id="app"></main>
+<footer>© <span id="anio"></span> Emiliano Van den Heuvel</footer>
+<a id="arriba" href="#inicio"></a>
+
+<script>
+const ICONOS={
+  db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  leaf:'<path d="M5 19C3 10 9 4 20 4c0 11-6 17-15 15zM3 22c3-6 7-9 11-11"/>',
+  wrench:'<path d="M14.5 6.5a4.5 4.5 0 0 1 6-3l-3 3 .5 2.5 2.500.5 3-3a4.500 4.500 0 0 1-6 5.500L8 21.500 4 17.500 13.500 9a4.500 4.500 0 0 1 1-2.500z" transform="translate(-1.500 0)"/>',
+  chart:'<path d="M4 3v17h17M9 16v-4M13.500 16V8M18 16V5"/>',
+  code:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+  ship:'<path d="M3 14l9-3 9 3-2.500 5h-13zM6 13V8h12v5M12 8V3M2 22c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/>',
+  bolt:'<path d="M13 2 4 14h7l-1 8 10-13h-7z"/>',
+  filter:'<path d="M3 4h18l-7 9v6l-4 2v-8z"/>',
+  sheet:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M11 9v12"/>',
+  sigma:'<path d="M18 7V4H6l7 8-7 8h12v-3"/>',
+  pie:'<path d="M20.500 15A9 9 0 1 1 9 3.500V15z"/><path d="M14 3a8 8 0 0 1 7 7h-7z"/>',
+  gear:'<circle cx="12" cy="12" r="3.500"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.800 2.800M16.200 16.200 19 19M19 5l-2.800 2.800M7.800 16.200 5 19"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/>',
+  link:'<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
+  moon:'<path d="M20 14A8.500 8.500 0 0 1 10 4a8.500 8.500 0 1 0 10 10z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600 19 19M19 5l-1.400 1.400M6.400 17.600 5 19"/>',
+  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>', up:'<path d="M12 20V4M5 11l7-7 7 7"/>', down:'<path d="M12 3v13M6 11l6 6 6-6M4 21h16"/>'
+};
+const $=s=>document.querySelector(s), ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONOS[n]||""}</svg>`;
+const guardar=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}, leer=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let L=leer("idioma")==="en"?"en":"es", reloj;
+const t=v=>v&&typeof v==="object"&&!Array.isArray(v)?v[L]:v;
+const SECC=["inicio","sobre","servicios","habilidades","proyectos","experiencia","contacto"];
+const tit=a=>`<h2 class="rv">${a[0]} <span class="grad">${a[1]}</span></h2>`;
+const hito=h=>`<li class="hito card rv"><h3>${t(h.titulo)}</h3><div class="lugar">${t(h.lugar)}</div><div class="fecha">${t(h.fecha)}</div>${h.puntos?`<ul>${t(h.puntos).map(p=>`<li>${p}</li>`).join("")}</ul>`:""}</li>`;
+
+function pintar(){
+  const T=TEXTOS[L], C=CONFIG;
+  document.documentElement.lang=L;
+  $("#menu").innerHTML=SECC.map(s=>`<a href="#${s}">${T[s]}</a>`).join("");
+  const redes=[["email","mail","Email"],["linkedin","link","LinkedIn"],["github","code","GitHub"]].filter(r=>C[r[0]])
+    .map(r=>`<a class="btn sec" href="${r[0]==="email"?"mailto:"+C.email:C[r[0]]}"${r[0]==="email"?"":' target="_blank" rel="noopener"'}>${ic(r[1])}${r[2]}</a>`).join("");
+  $("#app").innerHTML=`
+  <section id="inicio"><div class="wrap hero"><div>
+    <p class="hola">${T.hola}</p><h1>Emiliano <span class="grad">Van den Heuvel</span></h1>
+    <p class="rol" id="rol">${T.roles[0]}</p><p class="intro">${T.intro}</p>
+    <div class="btns"><a class="btn" href="#proyectos">${T.ver}</a>${C.cv?`<a class="btn sec" href="${C.cv}" download>${ic("down")}${T.cv}</a>`:""}</div>
+  </div><div class="foto">${C.foto?`<img src="${C.foto}" alt="Emiliano Van den Heuvel">`:'<span class="grad" aria-hidden="true">EV</span>'}</div></div></section>
+  <section id="sobre"><div class="wrap">${tit(T.tSobre)}<div class="sobre rv"><p>${T.p1}</p><p>${T.p2}</p></div>
+    <div class="g3">${[["+14",T.m1],["4–5 → 1",T.m2],["20",T.m3]].map(m=>`<div class="card met rv"><b class="grad">${m[0]}</b><span>${m[1]}</span></div>`).join("")}</div></div></section>
+  <section id="servicios"><div class="wrap">${tit(T.tServ)}<div class="g4">${SERVICIOS.map(s=>`<div class="card serv rv"><div class="ico">${ic(s.icono)}</div><h3>${t(s.titulo)}</h3><p>${t(s.texto)}</p></div>`).join("")}</div></div></section>
+  <section id="habilidades"><div class="wrap">${tit(T.tHab)}<div class="g2">${HABILIDADES.map(s=>`<div class="card hab rv"><div class="ico">${ic(s.icono)}</div><div><h3>${t(s.titulo)}</h3><p>${t(s.texto)}</p></div></div>`).join("")}</div></div></section>
+  <section id="proyectos"><div class="wrap">${tit(T.tProy)}<div class="g2">${PROYECTOS.map(p=>`<article class="card proy rv"><div class="tapa">${p.imagen?`<img src="${p.imagen}" alt="${t(p.titulo)}" loading="lazy">`:ic(p.icono)}${p.enCurso?`<span class="estado">${T.curso}</span>`:""}</div>
+    <div class="cuerpo"><h3>${t(p.titulo)}</h3><p>${t(p.texto)}</p><ul class="tags">${t(p.tags).map(x=>`<li>${x}</li>`).join("")}</ul>${p.repo?`<a class="repo" href="${p.repo}" target="_blank" rel="noopener">${ic("code")}${T.repo}</a>`:""}</div></article>`).join("")}</div></div></section>
+  <section id="experiencia"><div class="wrap">${tit(T.tExp)}<ul class="linea">${EXPERIENCIA.map(hito).join("")}</ul></div></section>
+  <section id="formacion"><div class="wrap">${tit(T.tForm)}<div class="g3">${FORMACION.map(f=>`<div class="card rv"><div class="fecha">${t(f.fecha)}</div><h3>${t(f.titulo)}</h3><p>${f.lugar}</p></div>`).join("")}</div></div></section>
+  <section id="contacto"><div class="wrap">${tit(T.tCont)}<div class="card cont rv"><p>${T.cTexto}</p><p>${T.ubic}</p>${redes?`<div class="btns">${redes}</div>`:`<p class="aviso">${T.falta}</p>`}</div></div></section>`;
+  const b=$("#idioma"); b.textContent=L==="es"?"EN":"ES"; b.setAttribute("aria-label",T.idioma);
+  $("#abrir").setAttribute("aria-label",T.menu); $("#arriba").setAttribute("aria-label",T.arriba); $("#tema").setAttribute("aria-label",T.tema);
+  observar(); escribir(T.roles); alScroll();
+}
+function escribir(roles){
+  clearTimeout(reloj); if(quieto)return;
+  let r=0,n=roles[0].length,borra=true; const el=$("#rol");
+  const paso=()=>{
+    n+=borra?-1:1; el.textContent=roles[r].slice(0,n)||"\u200b";
+    let d=borra?35:75;
+    if(borra&&n<=0){borra=false;r=(r+1)%roles.length;d=250}
+    else if(!borra&&n>=roles[r].length){borra=true;d=2000}
+    reloj=setTimeout(paso,d);
+  }; reloj=setTimeout(paso,2000);
+}
+let ob;
+function observar(){
+  if(ob)ob.disconnect();
+  const els=document.querySelectorAll(".rv");
+  if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("ya"));return}
+  ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("ya");ob.unobserve(e.target)}}),{threshold:.08});
+  els.forEach(e=>ob.observe(e));
+}
+function alScroll(){
+  const h=document.documentElement, max=h.scrollHeight-innerHeight;
+  $("#barra").style.transform=`scaleX(${max>0?scrollY/max:0})`;
+  $("#arriba").classList.toggle("on",scrollY>600);
+  let act="inicio"; SECC.forEach(s=>{const e=document.getElementById(s);if(e&&e.getBoundingClientRect().top<200)act=s});
+  if(max-scrollY<4)act="contacto";
+  document.querySelectorAll("#menu a").forEach(a=>a.classList.toggle("on",a.hash==="#"+act));
+}
+function tema(v){document.documentElement.dataset.theme=v;$("#tema").innerHTML=ic(v==="dark"?"sun":"moon")}
+const cerrar=()=>{$("#menu").classList.remove("on");$("#abrir").setAttribute("aria-expanded","false")};
+$("#tema").onclick=()=>{const v=document.documentElement.dataset.theme==="dark"?"light":"dark";tema(v);guardar("tema",v)};
+$("#idioma").onclick=()=>{L=L==="es"?"en":"es";guardar("idioma",L);pintar()};
+$("#abrir").onclick=()=>$("#abrir").setAttribute("aria-expanded",$("#menu").classList.toggle("on"));
+$("#menu").onclick=cerrar;
+addEventListener("keydown",e=>{if(e.key==="Escape")cerrar()});
+addEventListener("scroll",alScroll,{passive:true});
+$("#abrir").innerHTML=ic("menu"); $("#arriba").innerHTML=ic("up"); $("#anio").textContent=new Date().getFullYear();
+tema(leer("tema")==="light"?"light":"dark"); pintar();
+
+/* Red de puntos del fondo */
+(()=>{
+  const c=$("#red"),x=c.getContext("2d");let w,h,p=[];
+  const medir=()=>{const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;c.style.width=w+"px";c.style.height=h+"px";x.setTransform(d,0,0,d,0,0);
+    const n=Math.min(65,Math.round(w*h/17000));p=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,a:(Math.random()-.5)*.35,b:(Math.random()-.5)*.35,r:Math.random()*1.6+.8}));if(quieto)dibujar()};
+  const dibujar=()=>{x.clearRect(0,0,w,h);const k=getComputedStyle(document.documentElement).getPropertyValue("--dot");
+    p.forEach((q,i)=>{if(!quieto){q.x+=q.a;q.y+=q.b;if(q.x<0||q.x>w)q.a*=-1;if(q.y<0||q.y>h)q.b*=-1}
+      x.fillStyle=`rgba(${k},.55)`;x.beginPath();x.arc(q.x,q.y,q.r,0,7);x.fill();
+      for(let j=i+1;j<p.length;j++){const d=Math.hypot(q.x-p[j].x,q.y-p[j].y);if(d<140){x.strokeStyle=`rgba(${k},${.24*(1-d/140)})`;x.beginPath();x.moveTo(q.x,q.y);x.lineTo(p[j].x,p[j].y);x.stroke()}}})};
+  const ciclo=()=>{if(!document.hidden)dibujar();requestAnimationFrame(ciclo)};
+  let ancho=innerWidth;addEventListener("resize",()=>{if(innerWidth!==ancho||innerHeight>h){ancho=innerWidth;medir()}});
+  medir();if(!quieto)ciclo();
+})();
+</script>
+</body>
+</html>
